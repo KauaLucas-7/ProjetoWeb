@@ -1,13 +1,14 @@
 {
-  "name": "driftboost-desktop",
+  "name": "central-de-volume-driftboost",
   "version": "0.1.0",
   "private": true,
-  "description": "DriftBoost desktop: minigame de drift que controla o volume do Windows",
+  "description": "Central de Volume (DriftBoost): o pior controlador de volume que ainda funciona",
   "main": "app/main.js",
   "scripts": {
     "start": "electron .",
     "start:dry": "electron . --dry-run",
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "electron tests/e2e/run.js"
   },
   "engines": {
     "node": ">=20"

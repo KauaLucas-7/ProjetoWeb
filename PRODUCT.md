@@ -12,31 +12,31 @@ Electron + JavaScript puro (sem bundler), escolhido pelo usuário em 2026-12-04.
 
 ## Users
 
-Estudantes e usuários comuns que assistem vídeos, aulas e músicas no PC (principalmente notebooks com alto-falantes fracos) e querem o som mais alto. Segundo público: recrutadores e professores que avaliam o projeto como peça técnica de portfólio.
+Professor e colegas da disciplina, que avaliam o projeto e testam a interface por exploração, sem explicação prévia (avaliação cruzada). Segundo público: recrutadores que veem o projeto como peça técnica de portfólio.
 
 ## Product Purpose
 
-DriftBoost Desktop transforma o ajuste do volume do PC num minigame de drift: quanto melhor o jogador derrapa, mais marchas libera, e cada marcha sobe o volume real do Windows. Sucesso = o volume do sistema muda de verdade, de forma suave e segura, e o jogo é divertido o bastante para valer a volta.
+Central de Volume (DriftBoost) é um controlador de volume deliberadamente difícil e contraintuitivo, mas correto: drift, volante, embreagem e largada combinam-se para levar o volume a qualquer inteiro de 0 a 100. Sucesso = quem não conhece o app descobre as regras explorando, chega aos alvos dos desafios A–D, e o som (tom do app e, no desktop, o Windows) responde sempre ao mesmo estado.
 
 ## Positioning
 
-O velocímetro do carro é o medidor de volume do computador. Não é um slider com um jogo ao lado: a marcha conquistada na pista é o volume master do Windows.
+"Central de Volume": o pior controlador de volume que ainda funciona (projeto da disciplina Programação para Web, documento Projeto_Disciplina_Central_de_Volume.pdf). A pista de drift não é o slider: é o limitador. O volume (0–100) só muda armando um valor com volante (mouse) e embreagem (teclado) e aplicando-o numa largada cronometrada (tempo).
 
 ## Operating Context
 
-O usuário abre o app enquanto um vídeo ou música toca em outro programa, joga algumas voltas para subir o volume e volta ao que estava fazendo. O app fica numa janela própria; o som que muda é o do dispositivo de saída padrão do Windows.
+Apresentação em laboratório: a interface é entregue a outra equipe, que recebe só as metas (67%, 23%, mudo e voltar, 10%→90% com duas mecânicas). Roda no navegador (Live Server) ou como app Electron no Windows, onde o volume master do sistema acompanha o estado.
 
 ## Capabilities and Constraints
 
-- Seis marchas. 1ª = o volume que o PC tinha ao abrir o app; 6ª = 100%; as do meio dividem o caminho em 5 passos iguais (decisão do usuário, 2026-12-04).
-- O Windows não passa de 100%. Boost acima disso (os 600% do documento de escopo da extensão) exigiria driver de áudio virtual e está fora desta versão.
-- O jogo só sobe a marcha; descer é sempre ação do usuário (tecla Q, botão ou modo direto). Batida, pausa ou fechar a janela não mexem no volume.
-- Trocas de volume em rampa (~300 ms), nunca em salto.
-- Aviso de proteção auditiva ao entrar na 4ª marcha, uma vez por sessão.
-- Botão "Parar" devolve o volume original do PC.
-- Modo direto: chegar a qualquer marcha sem jogar.
-- Física e pontuação seguem o documento de escopo DriftBoost (grip 0,80 / 0,96 com freio de mão; drift acima de 15° e 40% da velocidade máxima; combo 1×–5×; marcha n→n+1 custa 1.000 × n pontos).
-- Só Windows nesta versão; macOS/Linux não testados.
+- Estado único de volume, inteiro 0–100 (state.js `aplicarVolume`); todo inteiro é alcançável (decisão do usuário, 2026-12-04: "drift vira limitador").
+- Quatro mecânicas: M1 volante (mouse, 30° = ±1), M2 embreagem (C + dígito = dezena), M3 largada (três âmbares de 0,5 s, janela de 0,6 s após o verde), M4 drift (marcha = teto: 25/40/55/70/90/100%).
+- O motor (tom de teste Web Audio) precisa estar ligado para volante, embreagem e largada; "Parar som" corta na hora.
+- Mudo com retorno ao volume anterior; histórico das últimas 20 alterações; desafios A–D com tempo e ações; reinício sem recarregar.
+- Duas camadas de saída: tom do app (sempre) e volume master do Windows (Electron, nível avançado; decisão do usuário, 2026-12-04). Ao fechar, o volume original do PC é devolvido.
+- Começa em 30% na web e no volume do PC, nunca acima de 50%, no desktop. Rampa de ~300 ms no Windows. Aviso auditivo ao passar de 70%.
+- Modo direto removido (decisão do usuário, 2026-12-04): a marcha só se conquista na pista; Q desce.
+- O Windows não passa de 100%. Só Windows no nível avançado; a versão web roda em qualquer navegador moderno.
+- Física do drift segue o documento de escopo DriftBoost; pontuação × 6 (5ª marcha em ~1 min de drift).
 
 ## Evidence on Hand
 
@@ -44,11 +44,11 @@ Documento de escopo "DriftBoost — Aumentador de Volume com Minigame de Drift" 
 
 ## Product Principles
 
-1. O volume real do PC é a recompensa; tudo no jogo serve para deixar isso claro.
-2. Segurança auditiva antes de diversão: rampa, aviso e descer a marcha sempre ao alcance.
-3. Quem não quer jogar chega ao volume que quer sem jogar.
+1. Difícil por regra, nunca por defeito: toda dificuldade vem de uma regra fixa e descobrível; nada aleatório, nada inalcançável.
+2. Segurança auditiva antes de diversão: começa moderado, rampa, aviso, mudo e "Parar som" sempre ao alcance.
+3. Um estado só: toda mecânica passa por aplicarVolume.
 4. Leve: abre rápido e não pesa no PC enquanto outro programa toca.
 
 ## Accessibility & Inclusion
 
-Jogável só com teclado (documento de escopo, RNF05). Modo direto como alternativa ao jogo. Interface em português do Brasil.
+Pista, embreagem, largada, mudo e desafios funcionam pelo teclado; o volante (M1) é mecânica de mouse por exigência do projeto. Estados nunca dependem só de cor (texto em cada painel). Interface em português do Brasil.

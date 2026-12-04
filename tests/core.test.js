@@ -15,18 +15,6 @@ function drive(seconds, inputFn, car = DB.createCar({ x: 600, y: 360, heading: 0
   return { car, score, drifted };
 }
 
-test('marchas vão do volume inicial até 100% em passos iguais', () => {
-  assert.deepEqual(DB.gearLevels(0.3), [0.3, 0.44, 0.58, 0.72, 0.86, 1]);
-  assert.deepEqual(DB.gearLevels(1), [1, 1, 1, 1, 1, 1]);
-  assert.equal(DB.gearLevel(1, 0.55), 0.55);
-  assert.equal(DB.gearLevel(6, 0), 1);
-});
-
-test('gearLevel recusa marcha ou base fora da faixa', () => {
-  for (const g of [0, 7, 2.5, '3', NaN, null]) assert.throws(() => DB.gearLevel(g, 0.5), RangeError);
-  for (const b of [-0.1, 1.1, NaN, '0.5']) assert.throws(() => DB.gearLevel(2, b), RangeError);
-});
-
 test('custo das marchas: 1000 × n pontos por marcha, 15000 até a 6ª', () => {
   assert.deepEqual([1, 2, 3, 4, 5, 6].map(DB.pointsToReach), [0, 1000, 3000, 6000, 10000, 15000]);
   assert.equal(DB.gearForPoints(999), 1);

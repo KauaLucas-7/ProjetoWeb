@@ -1,6 +1,7 @@
 'use strict';
-// DriftBoost Desktop: processo principal do Electron.
-// Abre a janela do jogo e é o único lugar que fala com o volume do Windows.
+// Central de Volume / DriftBoost Desktop: processo principal do Electron.
+// Abre a janela e é o único lugar que fala com o volume do Windows (nível
+// avançado do projeto). Ao fechar, devolve o volume original do PC.
 const { app, BrowserWindow, ipcMain, session, shell } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
@@ -30,7 +31,7 @@ async function setupVolume() {
     backend = DRY_RUN ? createMemoryBackend({ level: DRY_LEVEL, muted: false }) : createSystemBackend();
     volume = createVolumeController(backend);
     const s = await volume.init();
-    console.log(`[driftboost] volume do PC: ${Math.round(s.base * 100)}% (${s.backend})`);
+    console.log(`[driftboost] volume do PC: ${s.percent}%${s.muted ? ' (mudo)' : ''} (${s.backend})`);
   } catch (e) {
     initError = e.message;
     console.error(`[driftboost] sem acesso ao volume do PC: ${e.message}`);
@@ -61,11 +62,8 @@ function registerIpc() {
     if (!volume) return { ok: false, error: initError || 'volume indisponível' };
     return { ok: true, state: volume.state(), dryRun: DRY_RUN };
   });
-  handle('volume:setGear', (gear) => {
-    if (!Number.isInteger(gear)) throw new RangeError('gear must be an integer');
-    return volume.setGear(gear);
-  });
-  handle('volume:setBase', (level) => volume.setBase(level));
+  // o controlador valida de novo: inteiro 0..100 e mudo booleano
+  handle('volume:apply', (percent, muted) => volume.apply(percent, muted));
   handle('volume:restore', () => volume.restore());
 }
 
@@ -76,7 +74,7 @@ function createWindow() {
     minWidth: 960,
     minHeight: 640,
     backgroundColor: '#0c1013',
-    title: 'DriftBoost',
+    title: 'Central de Volume · DriftBoost',
     autoHideMenuBar: true,
     // capturas: janela visível fora da tela (escondida, o requestAnimationFrame para)
     ...(SNAPSHOT ? { x: -5000, y: 0, skipTaskbar: true } : {}),
@@ -124,8 +122,19 @@ app.whenReady().then(async () => {
   createWindow();
 });
 
-app.on('window-all-closed', () => {
-  // Fechar mantém o volume onde está (o boost fica); só "Parar" devolve.
-  if (backend) backend.close();
-  app.quit();
+// Regra de segurança do áudio: ao encerrar, devolve o volume e o mudo que o
+// PC tinha ao abrir o app (com limite de tempo para nunca travar a saída).
+let restored = false;
+app.on('before-quit', (e) => {
+  if (restored || !volume) { if (backend) backend.close(); return; }
+  e.preventDefault();
+  const done = () => { restored = true; if (backend) backend.close(); app.quit(); };
+  Promise.race([
+    volume.restore().then((s) => console.log(`[driftboost] volume devolvido ao sair: ${s.percent}%${s.muted ? ' (mudo)' : ''}`)),
+    new Promise((r) => setTimeout(r, 2000)),
+  ])
+    .catch((err) => console.error(`[driftboost] não deu para devolver o volume: ${err.message}`))
+    .finally(done);
 });
+
+app.on('window-all-closed', () => app.quit());

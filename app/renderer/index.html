@@ -5,68 +5,152 @@
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DriftBoost</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Central de Volume · DriftBoost</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main class="app">
-    <section class="strip" aria-label="Pista">
+  <header class="top">
+    <div class="brand">
+      <h1 class="brand__name">Central de Volume</h1>
+      <p class="brand__sub">DriftBoost: o pior controlador de volume que ainda funciona</p>
+    </div>
+
+    <p class="etapa" id="etapa" aria-live="polite">Ligue o motor para destravar os controles.</p>
+
+    <section class="audio-panel" id="audio-panel" aria-label="Tom de teste">
+      <button class="btn btn--motor" id="startAudio" type="button" aria-pressed="false">Ligar motor <span class="btn__aside">tom de teste</span></button>
+      <button class="btn btn--stop" id="stopAudio" type="button" disabled>Parar som</button>
+      <button class="btn" id="btnMudo" type="button" aria-pressed="false">Mudo <kbd>M</kbd></button>
+      <button class="btn btn--ghost" id="btnReiniciar" type="button">Reiniciar</button>
+    </section>
+  </header>
+
+  <main class="app" id="app">
+    <section class="strip" aria-labelledby="pistaTitulo">
+      <h2 class="sr-only" id="pistaTitulo">M4: pista de drift. A marcha conquistada é o limitador do volume.</h2>
       <div class="strip__stage">
-        <canvas id="track" width="1200" height="720" aria-label="Pista em oito vista de cima. Derrape para subir a marcha." role="img"></canvas>
+        <canvas id="track" width="1200" height="720" aria-label="Pista em oito vista de cima. Derrape para subir a marcha e liberar mais volume." role="img"></canvas>
 
-        <div class="direct" id="direct" hidden>
-          <h2 class="direct__title">Modo direto</h2>
-          <p class="direct__lead">Escolha a marcha sem jogar. O volume do PC muda na hora.</p>
-          <div class="direct__gears" id="directGears" role="group" aria-label="Marchas"></div>
-          <button class="btn btn--ghost" id="directBack" type="button">Voltar a jogar <kbd>Esc</kbd></button>
-        </div>
+        <p class="hint" id="hint">Na curva, puxe o freio de mão (<kbd>Espaço</kbd>) e segure o acelerador (<kbd>W</kbd>). Cada drift enche o nitro; nitro cheio acende a próxima marcha e libera mais volume no limitador.</p>
 
-        <p class="hint" id="hint">Na curva, puxe o freio de mão (<kbd>Espaço</kbd>) e segure o acelerador (<kbd>W</kbd>). Cada drift enche o nitro; nitro cheio acende a próxima lâmpada e sobe o volume do PC.</p>
-
-        <p class="pause" id="pause" hidden>Pausado enquanto a janela está em segundo plano. Clique aqui para voltar.</p>
+        <p class="pause" id="pause" hidden>Pista pausada. <kbd>Esc</kbd> ou clique aqui para voltar.</p>
       </div>
 
       <footer class="strip__bar">
-        <ul class="keys" aria-label="Controles">
+        <ul class="keys" aria-label="Controles da pista">
           <li><kbd>W</kbd><kbd>S</kbd> acelera, ré</li>
           <li><kbd>A</kbd><kbd>D</kbd> esterça</li>
           <li><kbd>Espaço</kbd> freio de mão</li>
           <li><kbd>R</kbd> recoloca o carro</li>
+          <li><kbd>Esc</kbd> pausa</li>
         </ul>
         <div class="readout" aria-hidden="true"><span id="kmh">0</span> km/h</div>
-        <div class="actions">
-          <button class="btn" id="btnDown" type="button">Descer marcha <kbd>Q</kbd></button>
-          <button class="btn" id="btnDirect" type="button">Modo direto <kbd>Esc</kbd></button>
-          <button class="btn btn--stop" id="btnStop" type="button">Parar e devolver volume</button>
-        </div>
+        <button class="btn" id="btnDown" type="button">Descer marcha <kbd>Q</kbd></button>
       </footer>
     </section>
 
-    <aside class="tree" aria-label="Volume do PC">
-      <div class="tree__readout">
-        <output class="tree__level" id="level" aria-live="polite">--%</output>
-        <p class="tree__caption" id="levelCaption">volume do Windows</p>
-      </div>
+    <section class="mechanics" id="mechanics" aria-label="Mecânicas de ajuste do volume">
+      <article class="mech" id="mechVolante" data-state="bloqueado" aria-labelledby="volanteTitulo">
+        <header class="mech__head">
+          <h2 class="mech__title" id="volanteTitulo"><span class="mech__code">M1</span> Volante</h2>
+          <p class="mech__state" id="volanteEstado">bloqueado</p>
+        </header>
+        <div class="wheel" id="wheel" role="img" aria-label="Volante de ajuste fino: arraste em círculo">
+          <svg class="wheel__scale" viewBox="0 0 120 120" aria-hidden="true">
+            <g id="wheelTicks"></g>
+          </svg>
+          <svg class="wheel__rim" id="wheelRim" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="42" class="wheel__ring"/>
+            <path d="M60 60 L60 18 M60 60 L23.6 81 M60 60 L96.4 81" class="wheel__spoke"/>
+            <circle cx="60" cy="60" r="11" class="wheel__hub"/>
+            <rect x="56" y="13" width="8" height="10" rx="2" class="wheel__mark"/>
+          </svg>
+        </div>
+        <p class="mech__rule">Arraste em círculo: cada 30° no sentido horário soma 1 ao valor armado; anti-horário tira 1.</p>
+      </article>
+
+      <article class="mech" id="mechEmbreagem" data-state="bloqueado" aria-labelledby="embreagemTitulo">
+        <header class="mech__head">
+          <h2 class="mech__title" id="embreagemTitulo"><span class="mech__code">M2</span> Embreagem</h2>
+          <p class="mech__state" id="embreagemEstado">bloqueado</p>
+        </header>
+        <div class="clutch">
+          <div class="clutch__pedal" aria-hidden="true"><span class="clutch__pad"></span></div>
+          <div class="clutch__readout">
+            <p class="clutch__label">armado <span class="clutch__label-aside">dezena · unidade</span></p>
+            <p class="clutch__digits" aria-label="Valor armado por dezena e unidade"><span class="clutch__tens" id="armadoDezena">3</span><span class="clutch__ones" id="armadoUnidade">0</span><span class="clutch__unit">%</span></p>
+          </div>
+        </div>
+        <p class="mech__rule">Segure <kbd>C</kbd> e tecle <kbd>0</kbd>–<kbd>9</kbd>: o dígito vira a dezena. Sem embreagem, não engata.</p>
+      </article>
+
+      <article class="mech" id="mechLargada" data-state="bloqueado" aria-labelledby="largadaTitulo">
+        <header class="mech__head">
+          <h2 class="mech__title" id="largadaTitulo"><span class="mech__code">M3</span> Largada</h2>
+          <p class="mech__state" id="largadaEstado">bloqueado</p>
+        </header>
+        <div class="launch">
+          <p class="launch__value"><span class="launch__label">armado</span> <output id="armado">30%</output></p>
+          <ol class="launch__tree" id="launchTree" aria-hidden="true">
+            <li class="launch__bulb"></li>
+            <li class="launch__bulb"></li>
+            <li class="launch__bulb"></li>
+            <li class="launch__bulb launch__bulb--go"></li>
+          </ol>
+          <button class="btn" id="btnLargada" type="button" disabled>Armar largada <kbd>Enter</kbd></button>
+        </div>
+        <p class="mech__rule" id="largadaRegra">Arme, espere as três âmbares e aperte de novo até 0,6 s depois do verde. Antes dele, queima.</p>
+      </article>
+    </section>
+
+    <aside class="tree" aria-label="Volume, limitador, desafios e histórico">
+      <section class="tree__readout" id="volume-status" aria-label="Volume atual">
+        <p class="tree__level"><output id="currentVolume" aria-live="polite">30</output><span class="tree__unit">%</span></p>
+        <p class="tree__caption" id="levelCaption">áudio do app</p>
+      </section>
 
       <div class="notice" id="notice" hidden>
         <p class="notice__text" id="noticeText"></p>
         <button class="btn btn--on-amber" id="noticeAction" type="button" hidden></button>
       </div>
 
-      <ol class="lamps" id="lamps" aria-label="Marchas"></ol>
+      <section class="limiter" aria-labelledby="limiterTitulo">
+        <h2 class="tree__heading" id="limiterTitulo">Limitador <span class="tree__heading-aside">a marcha libera até</span></h2>
+        <ol class="lamps" id="lamps"></ol>
+        <div class="nitro">
+          <div class="nitro__bar"><div class="nitro__fill" id="nitroFill"></div></div>
+          <p class="nitro__label" id="nitroLabel">nitro para a 2ª</p>
+        </div>
+      </section>
 
-      <div class="nitro">
-        <div class="nitro__bar"><div class="nitro__fill" id="nitroFill"></div></div>
-        <p class="nitro__label" id="nitroLabel">nitro para a 2ª</p>
-      </div>
+      <section class="challenge" id="desafios" data-state="livre" aria-labelledby="desafioTitulo">
+        <h2 class="tree__heading" id="desafioTitulo">Desafio <span class="tree__heading-aside" id="desafioStatus">modo livre</span></h2>
+        <div class="challenge__pick">
+          <label class="sr-only" for="desafioSelect">Escolha o desafio</label>
+          <select id="desafioSelect">
+            <option value="A">A · chegar a 67%</option>
+            <option value="B">B · chegar a 23%</option>
+            <option value="C">C · mudo e voltar</option>
+            <option value="D">D · de 10% a 90%, 2 mecânicas</option>
+          </select>
+          <button class="btn" id="btnDesafio" type="button">Começar</button>
+        </div>
+        <dl class="metrics">
+          <div><dt>Tempo</dt><dd id="metricaTempo">0,0 s</dd></div>
+          <div><dt>Ações</dt><dd id="metricaAcoes">0</dd></div>
+          <div><dt>Mecânicas</dt><dd id="metricaMecanicas">nenhuma</dd></div>
+        </dl>
+        <p class="challenge__result" id="desafioResultado" hidden></p>
+      </section>
 
-      <div class="slot">
+      <section class="history" id="history" aria-labelledby="historicoTitulo">
+        <h2 class="sr-only" id="historicoTitulo">Histórico das últimas alterações de volume</h2>
         <div class="slot__mouth" aria-hidden="true"></div>
-        <article class="slip" id="slip" aria-live="polite" aria-label="Último drift">
-          <p class="slip__empty" id="slipEmpty">O timeslip do seu primeiro drift sai aqui.</p>
-          <dl class="slip__rows" id="slipRows" hidden></dl>
-        </article>
-      </div>
+        <div class="slip" id="slip">
+          <p class="slip__empty" id="slipEmpty">Cada mudança de volume sai impressa aqui.</p>
+          <ol class="slip__rows" id="historico" hidden></ol>
+        </div>
+      </section>
     </aside>
   </main>
 
@@ -74,6 +158,10 @@
 
   <script src="js/core.js"></script>
   <script src="js/render.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/mechanics.js"></script>
+  <script src="js/audio.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

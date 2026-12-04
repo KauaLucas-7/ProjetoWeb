@@ -1,21 +1,20 @@
 'use strict';
-// Controlador do volume do PC: guarda o volume original, calcula o nível de
-// cada marcha e aplica as trocas em rampa. É a única parte que decide o que
-// vai para o Windows; o jogo só pede "marcha N".
-const { gearLevel, gearLevels, CONFIG } = require('../renderer/js/core.js');
-
+// Controlador do volume do PC (nível avançado, só no Electron): espelha o
+// estado global do app (0..100 + mudo) no volume master do Windows, em rampa,
+// e guarda o volume original para devolver ao fechar.
 const RAMP_MS = 300;
 const RAMP_STEP_MS = 30;
-const MIN_BASE = 0.05;
+
+function assertPercent(p) {
+  if (!Number.isInteger(p) || p < 0 || p > 100) throw new RangeError('volume precisa ser um inteiro 0..100');
+}
 
 function createVolumeController(backend, { rampMs = RAMP_MS, stepMs = RAMP_STEP_MS, sleep } = {}) {
   const wait = sleep || ((ms) => new Promise((r) => setTimeout(r, ms)));
   let original = null; // { level, muted } ao abrir o app
-  let base = null; // nível da 1ª marcha
-  let current = null; // nível aplicado por último
-  let gear = 1;
+  let current = null; // nível (0..1) aplicado por último
+  let muted = false;
   let token = 0;
-  let unmuted = false;
 
   async function ramp(target) {
     const my = ++token;
@@ -36,51 +35,38 @@ function createVolumeController(backend, { rampMs = RAMP_MS, stepMs = RAMP_STEP_
     async init() {
       const s = await backend.get();
       original = { level: s.level, muted: s.muted };
-      base = s.level;
       current = s.level;
-      gear = 1;
+      muted = s.muted;
       return this.state();
     },
     state() {
       return {
         backend: backend.name,
         original,
-        base,
-        gear,
         level: current,
-        levels: base == null ? null : gearLevels(base),
-        gears: CONFIG.gears.count,
+        percent: current == null ? null : Math.round(current * 100),
+        muted,
       };
     },
-    async setGear(n) {
-      if (base == null) throw new Error('volume controller not initialised');
-      const target = gearLevel(n, base); // valida 1..6 e lança se não for
-      gear = n;
-      // PC no mudo ao abrir: subir a marcha tira do mudo uma vez ("Parar" devolve).
-      if (original.muted && !unmuted) { await backend.setMuted(false); unmuted = true; }
-      await ramp(target);
+    // Aplica o estado do app: volume inteiro 0..100 e mudo.
+    async apply(percent, wantMuted) {
+      if (original == null) throw new Error('volume controller not initialised');
+      assertPercent(percent);
+      if (typeof wantMuted !== 'boolean') throw new TypeError('mudo precisa ser booleano');
+      if (wantMuted !== muted) { await backend.setMuted(wantMuted); muted = wantMuted; }
+      // no mudo o nível fica parado: ao sair do mudo o Windows volta para ele
+      if (!wantMuted) await ramp(percent / 100);
       return this.state();
     },
-    // "Começar de X%": só quando o PC já está alto demais para ter o que subir.
-    async setBase(level) {
-      if (typeof level !== 'number' || !Number.isFinite(level) || level < MIN_BASE || level > 1) {
-        throw new RangeError(`base must be ${MIN_BASE}..1`);
-      }
-      base = Math.round(level * 100) / 100;
-      gear = 1;
-      await ramp(base);
-      return this.state();
-    },
+    // Devolve o volume e o mudo que o PC tinha ao abrir o app.
     async restore() {
       if (!original) return this.state();
       await ramp(original.level);
       await backend.setMuted(original.muted);
-      unmuted = false;
-      base = original.level;
-      gear = 1;
+      muted = original.muted;
       return this.state();
     },
   };
 }
 
-module.exports = { createVolumeController, RAMP_MS, MIN_BASE };
+module.exports = { createVolumeController, assertPercent, RAMP_MS };

@@ -1,6 +1,5 @@
-// DriftBoost: núcleo do jogo (sem DOM). Roda no renderer (script clássico,
-// expõe window.DB) e no Node (require), para os testes e para o processo
-// principal reaproveitar a regra das marchas.
+// DriftBoost: núcleo do jogo de drift (sem DOM). Roda no renderer (script
+// clássico, expõe window.DB) e no Node (require), para os testes.
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -33,31 +32,14 @@
       comboGraceS: 1,
       wallNitroLoss: 0.3,
       // Multiplica v·sen(θ)·combo (v em km/h). Com 1×, a 6ª marcha levava ~12 min
-      // de drift perfeito; com 4×, 2 a 3 min.
-      pointsScale: 4,
+      // de drift perfeito; com 6×, 1,5 a 2 min (a 5ª, que libera 90%, ~1 min).
+      pointsScale: 6,
     },
     gears: { count: 6, pointsPerGear: 1000 },
     kmhAtMax: 180, // conversão px/s → km/h exibida e usada na pontuação
   };
 
-  // ---------------------------------------------------------------- marchas → volume
-  // 1ª = volume com que o PC começou; 6ª = 100%; passos iguais no meio.
-  function gearLevel(gear, base) {
-    if (!Number.isInteger(gear) || gear < 1 || gear > CONFIG.gears.count) {
-      throw new RangeError('gear must be an integer 1..6');
-    }
-    if (typeof base !== 'number' || !Number.isFinite(base) || base < 0 || base > 1) {
-      throw new RangeError('base must be 0..1');
-    }
-    const t = (gear - 1) / (CONFIG.gears.count - 1);
-    return Math.round((base + (1 - base) * t) * 100) / 100;
-  }
-
-  function gearLevels(base) {
-    const out = [];
-    for (let g = 1; g <= CONFIG.gears.count; g++) out.push(gearLevel(g, base));
-    return out;
-  }
+  // A marcha conquistada vira o teto do volume (ver mechanics.js, TETOS).
 
   // Pontos acumulados para chegar a cada marcha: 2ª = 1000, 3ª = 3000 ... 6ª = 15000.
   function pointsToReach(gear) {
@@ -275,8 +257,6 @@
   return {
     CONFIG,
     autopilot,
-    gearLevel,
-    gearLevels,
     pointsToReach,
     gearForPoints,
     trackPoint,

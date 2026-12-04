@@ -1,6 +1,6 @@
 ---
-name: DriftBoost Desktop
-description: O volume do PC como árvore de largada de arrancada sobre asfalto noturno.
+name: Central de Volume · DriftBoost
+description: O pior controlador de volume que ainda funciona, montado como árvore de largada de arrancada sobre asfalto noturno.
 colors:
   night: "#0a0d10"
   asphalt: "#141a1f"
@@ -22,6 +22,7 @@ colors:
   green-deep: "#0d5a2a"
   red: "#e8392b"
   signal-red: "#c22a1e"
+  red-text: "#ff7a6e"
   track-asphalt: "#1a2127"
   kerb-red: "#c9332a"
   kerb-white: "#e9e3d4"
@@ -132,7 +133,7 @@ components:
     height: "8px"
 ---
 
-# Design System: DriftBoost Desktop
+# Design System: Central de Volume · DriftBoost
 
 ## Overview
 
@@ -140,7 +141,7 @@ components:
 
 A janela é uma pista de arrancada à noite. O chão é asfalto preto azulado; sobre ele, a única coisa que brilha é o que tem um trabalho a fazer: as lâmpadas incandescentes da árvore de largada, que contam a marcha conquistada e, com ela, o volume real do Windows. Tudo o mais fica no escuro, pintado com tinta de pista creme. O sistema recusa o HUD neon de jogo de corrida: não há velocímetro no canto, não há brilho decorativo, não há painel de vidro. A luz é física (filamento, viseira, travessa, poste) e cai para baixo como cairia de uma lâmpada de verdade.
 
-A densidade é baixa e o contraste é alto. A pista em canvas ocupa a maior parte da janela; a coluna da árvore, à direita, empilha em ordem fixa o numeral do volume, o aviso (quando existe), as seis lâmpadas, o nitro e a impressora de timeslip. Cada objeto da árvore tem uma matéria reconhecível: caixa preta, lâmpada com viseira, papel térmico com borda serrilhada saindo de uma fenda. Âmbar, verde e vermelho não são enfeite: viram campo inteiro quando precisam falar (aviso, 6ª marcha, batida) e somem quando não precisam.
+A densidade é média e o contraste é alto. No topo, uma faixa de caixa preta com o nome, a etapa atual e os comandos do tom de teste. A pista em canvas ocupa a maior parte da coluna esquerda; logo abaixo, um console de asfalto com as três mecânicas manuais (volante, embreagem, largada). A coluna da árvore, à direita, empilha em ordem fixa o numeral do volume, o aviso (quando existe), o limitador de seis lâmpadas com o nitro, o painel de desafio e a impressora que imprime o histórico. Cada objeto da árvore tem uma matéria reconhecível: caixa preta, lâmpada com viseira, papel térmico com borda serrilhada saindo de uma fenda. Âmbar, verde e vermelho não são enfeite: viram campo inteiro quando precisam falar (aviso, 6ª marcha, batida) e somem quando não precisam.
 
 Os números são a voz do sistema: numerais condensados de placa de pista, com algarismos tabulares, e a impressão do timeslip em fonte de impressora, porque é dado saído de uma máquina.
 
@@ -164,7 +165,8 @@ Uma noite quase monocromática, azulada e fria, interrompida por três cores de 
 
 ### Tertiary
 - **Vermelho de Batida** (red): a batida na pista (flash sobre o canvas) e a cor de sinal do mundo.
-- **Vermelho de Sinal** (signal-red): o vermelho que leva texto branco: botão "Parar e devolver volume" e o aviso em tom vermelho. É mais escuro que red para segurar contraste com branco.
+- **Vermelho de Sinal** (signal-red): o vermelho que leva texto branco: botão "Parar som", o aviso em tom vermelho e a faixa de erro no topo de um painel de mecânica. É mais escuro que red para segurar contraste com branco.
+- **Vermelho de Texto** (red-text): o rótulo de estado "erro" sobre o asfalto (queimou, atrasou, limitador, motor desligado).
 
 ### Neutral
 - **Noite** (night): fundo da janela, do palco da pista e da coluna da árvore.
@@ -184,7 +186,7 @@ Uma noite quase monocromática, azulada e fria, interrompida por três cores de 
 
 **The Full Field Rule.** Quando uma cor de sinal precisa falar, ela vira um campo inteiro de ponta a ponta da coluna (o aviso âmbar ou vermelho sangra as margens da árvore), nunca um selo, pílula ou etiqueta pequena.
 
-**The Green Is the Top Rule.** Verde significa a 6ª marcha, 100%. Não serve para "sucesso" genérico nem para outro estado.
+**The Green Is the Top Rule.** Verde é lâmpada de partida: a 6ª marcha (limitador em 100%) e o verde da árvore da largada (M3), o instante em que se pode soltar. Não serve para "sucesso" genérico nem para outro estado; sucesso usa âmbar filamento e texto.
 
 ## Typography
 
@@ -196,8 +198,8 @@ Uma noite quase monocromática, azulada e fria, interrompida por três cores de 
 
 ### Hierarchy
 - **Display** (800, clamp(96px, 9.5vw, 136px), 0.82): o volume do PC em %, topo da árvore. Algarismos tabulares, tracking negativo. Encolhe por altura de janela (até 60px com aviso aberto em janelas baixas), nunca some.
-- **Headline** (800, 64px, 0.95, caixa alta): título de sobreposição que toma a pista inteira (o "Modo direto").
-- **Title** (700, clamp(18px, 3.2vh, 26px), 1): número da marcha e % ao lado de cada lâmpada; a leitura de km/h usa a mesma face a 28px; o seletor do modo direto usa 800 34px para a marcha e 700 18px para o %. Sempre tabular.
+- **Headline** (800, 22–28px, caixa alta): nome do app no topo e títulos dos painéis de mecânica ("M1 VOLANTE"); títulos da coluna (Limitador, Desafio) a 18px.
+- **Title** (700, clamp(18px, 3.2vh, 26px), 1): número da marcha e % ao lado de cada lâmpada; a leitura de km/h usa a mesma face a 28px; o valor armado usa 800 64px (embreagem) e 44px (largada). Sempre tabular.
 - **Body** (400, 15px, 1.45): dica e texto de apoio; parágrafos curtos com no máximo 46ch e `text-wrap: balance`.
 - **Label** (600, 14px): botões, texto do aviso. Legendas e controles a 13px (12px em janelas estreitas ou baixas), em Tinta Gasta.
 - **Print** (400/700, 13px, 1.5): o timeslip. Rótulos em caixa alta com 0.04em, valores em negrito alinhados à direita; cabeçalho com 0.06em.
@@ -209,7 +211,7 @@ Uma noite quase monocromática, azulada e fria, interrompida por três cores de 
 
 ## Layout
 
-Duas colunas fixas em tela cheia, sem rolagem: a pista à esquerda (`minmax(0, 1fr)`) e a árvore à direita (`clamp(300px, 26vw, 380px)`), separadas por um filete preto. A pista é um palco centrado com o canvas em `object-fit: contain`, sobre uma barra de controles (teclas, km/h, ações) com padding 14px 24px e gap 24px. As sobreposições (dica, pausa, modo direto) vivem dentro do palco, nunca sobre a árvore.
+Uma faixa de topo e, abaixo, duas colunas fixas em tela cheia: à esquerda a pista (linha `minmax(0, 1fr)`) sobre o console das mecânicas (linha `auto`, três colunas iguais separadas por filetes); à direita a árvore (`clamp(300px, 26vw, 380px)`), que ocupa as duas linhas com `contain: size` para nunca impor sua altura à grade e rola por dentro se faltar altura. O canvas é absoluto dentro do palco: nunca dá altura a ele. Abaixo de 900px de largura (navegador), tudo empilha e a página rola: topo, pista, mecânicas, árvore; abaixo de 640px o console vira uma coluna e a dica some. A pista é um palco centrado sobre uma barra de controles (teclas, km/h, Descer marcha) com padding 10px 24px e gap 24px. As sobreposições (dica, pausa) vivem dentro do palco, nunca sobre a árvore.
 
 A árvore é uma grade de cinco linhas em ordem fixa (numeral, aviso, lâmpadas, nitro, slot), cada parte presa à sua linha para que o aviso escondido não puxe as outras. Padding 26px 22px 16px.
 
@@ -219,10 +221,10 @@ Ritmo de espaço observado: 4, 8, 14, 18, 24, 32px.
 
 ## Elevation & Depth
 
-A profundidade é de objeto, não de interface. A noite é plana; o que ganha sombra são os objetos físicos da árvore: a caixa das lâmpadas e a do modo direto se apoiam no escuro com uma sombra preta difusa e deslocada para baixo, a placa da impressora projeta sobre o papel e o papel sobre a coluna. Botões, dica e barra não têm sombra; separam-se por tom (asphalt-hi sobre asphalt/night) e por filete.
+A profundidade é de objeto, não de interface. A noite é plana; o que ganha sombra são os objetos físicos da árvore: a caixa das lâmpadas e o pedal da embreagem se apoiam no escuro com uma sombra preta difusa e deslocada para baixo, a placa da impressora projeta sobre o papel e o papel sobre a coluna. Botões, dica e barra não têm sombra; separam-se por tom (asphalt-hi sobre asphalt/night) e por filete.
 
 ### Shadow Vocabulary
-- **Caixa** (`box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.9)`): caixa das lâmpadas e caixa do seletor do modo direto.
+- **Caixa** (`box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.9)`): caixa das lâmpadas e pedal da embreagem.
 - **Placa da impressora** (`box-shadow: 0 6px 10px -4px rgb(0 0 0 / 0.9)`): a fenda de onde sai o papel.
 - **Papel** (`box-shadow: 0 6px 12px rgb(0 0 0 / 0.5)`): o timeslip.
 - **Bulbo apagado** (`box-shadow: inset 0 0 0 3px #111, inset 0 2px 6px rgb(0 0 0 / 0.8)`): vidro escuro encaixado no aro.
@@ -244,7 +246,8 @@ Discretos, de oficina: superfície escura, borda fina, texto creme. Nenhum deles
 - **Shape:** cantos suaves (6px), borda 1px Borda de Tecla.
 - **Padrão:** asphalt-hi com tinta creme, 600 14px, padding 8px 14px; pode carregar a tecla de atalho em kbd 11px.
 - **Hover / Focus / Active:** fundo e borda clareiam um passo em 120ms; ao pressionar desce 1px; foco é anel âmbar de 2px com 3px de afastamento (global).
-- **Parar (stop):** campo Vermelho de Sinal com texto branco; é o único botão colorido da barra, porque é a saída de segurança.
+- **Parar som (stop):** campo Vermelho de Sinal com texto branco; é a saída de segurança do áudio.
+- **Ligar motor:** campo âmbar com texto da caixa enquanto o motor está desligado; depois, contorno âmbar.
 - **Ghost:** fundo transparente, para "Voltar a jogar" sobre a sobreposição.
 - **Sobre âmbar:** dentro do aviso âmbar, o botão inverte para caixa preta com texto âmbar.
 - **Disabled:** opacidade 0.45, cursor não permitido.
@@ -263,17 +266,26 @@ Caixa preta (housing, cantos 10px, sombra Caixa) com seis linhas de cima para ba
 - **6ª acesa:** mesma construção em verde.
 - **Aquecendo:** ao subir de marcha o bulbo passa por `filter: brightness(0.25) saturate(0.6)` → 1.25 → 1 durante a rampa de volume (300ms, ease-out `cubic-bezier(0.16, 1, 0.3, 1)`), sincronizado com a rampa real do Windows.
 
-### Seletor do modo direto (gearpick)
-A árvore deitada: caixa preta com seis colunas (76 a 104px), cada uma um botão transparente com a lâmpada de 52px, a marcha em 800 34px e o % em 700 18px. Hover escurece o fundo (#12161a) e clareia o texto; a marcha escolhida fica âmbar (verde na 6ª). Fica sobre a pista numa sobreposição de noite a 94%, com o título em Headline.
+### Faixa de topo
+Caixa preta (housing) com filete preto embaixo. Nome em Barlow Condensed 800 28px caixa alta e subtítulo 12px; ao centro a **etapa** (14px, até 62ch), que diz o próximo passo em linguagem de oficina; à direita os comandos do tom: **Ligar motor** é o único botão âmbar enquanto o motor está desligado (é a primeira coisa a fazer) e vira contorno âmbar "Motor ligado" depois; **Parar som** é Vermelho de Sinal (desabilitado e neutro sem motor); **Mudo** com kbd M; **Reiniciar** ghost.
+
+### Console das mecânicas
+Asfalto com três painéis em colunas, cada um com título em Barlow 800 22px caixa alta ("M1 VOLANTE"), o código M1/M2/M3 em Tinta Gasta, uma linha de estado 12px caixa alta e a regra em 13px no pé. O estado sempre vem escrito (bloqueado, liberado, ativo, erro, sucesso), nunca só por cor; erro, ativo e sucesso acendem também uma faixa de 3px de ponta a ponta no topo do painel (Vermelho de Sinal, âmbar, âmbar filamento). Bloqueado apaga o controle a 0.68, legível.
+- **Volante (M1):** SVG geométrico de aro creme, três raios e marca âmbar às 12h, sobre uma escala fixa de 12 entalhes (30°). Gira com o ponteiro; cursor grab/grabbing.
+- **Embreagem (M2):** pedal de caixa preta com sapata que desce quando C está pressionado, ao lado do valor armado (rótulo "ARMADO dezena · unidade", nunca um número solto que pareça outro volume) em Barlow 800 64px: a dezena fica âmbar e sublinhada com a embreagem no fundo.
+- **Largada (M3):** valor armado em 44px (Tinta Gasta quando igual ao volume, creme quando há algo a aplicar), mini-árvore deitada de três lâmpadas âmbar e uma verde, e o botão "Armar largada / Soltar" que vira âmbar durante o verde.
+
+### Desafio e métricas
+Título "DESAFIO" com a meta à direita (âmbar quando há desafio em andamento), select e botão Começar/Desistir, e três métricas em Barlow 700 22px tabular (tempo, ações, mecânicas). Desafio concluído vira campo âmbar de ponta a ponta com o resultado.
 
 ### Nitro
 Barra de 8px, cantos 4px, trilho #1a2026, preenchimento âmbar (verde a partir da 5ª) que anda em 120ms linear. Abaixo, rótulo "nitro para a Nª" e contagem tabular em Tinta Gasta 13px.
 
-### Timeslip
-Placa preta com fenda (22px) de onde o papel sai por baixo. Papel térmico creme com leve sombra de fenda no topo, impressão Consolas 13px, cabeçalho "DRIFT Nº" com hora, linhas rótulo/valor (rótulos em Impressão Fraca caixa alta, valores em negrito à direita), total com a marcha e o volume, separadores tracejados (#b9b09f) e borda serrilhada. Cada drift novo é impresso com o papel descendo da fenda em 700ms.
+### Histórico (timeslip)
+Placa preta com fenda (20px) de onde o papel sai por baixo. Papel térmico creme, impressão Consolas 12px: cada linha é hora, "de→para" em negrito e a origem (largada, mudo, fim do mudo, partida do desafio, reinício), com separadores tracejados (#b9b09f) e borda serrilhada. A linha mais nova fica em cima e em negrito; cada mudança reimprime o papel em 500ms.
 
 ### Dica e pausa
-Dica: cartão asphalt-hi de cantos 8px, centrado no pé da pista, até 620px, texto 14px balanceado; sai com fade e 8px de descida em 400ms. Pausa: pílula da caixa preta no topo da pista, 14px.
+Dica: cartão asphalt-hi de cantos 8px, centrado no pé da pista, até 620px, texto 14px balanceado; sai com fade e 8px de descida em 400ms depois do primeiro drift. Pausa (Esc ou janela em segundo plano): pílula da caixa preta no topo da pista, 14px, clicável.
 
 ## Do's and Don'ts
 
@@ -289,7 +301,7 @@ Dica: cartão asphalt-hi de cantos 8px, centrado no pé da pista, até 620px, te
 ### Don't:
 - **Don't** fazer um HUD neon de jogo de corrida com velocímetro no canto.
 - **Don't** usar glow, halo ou sombra colorida fora da Luz da lâmpada acesa sobre a travessa.
-- **Don't** usar verde para nada além da 6ª marcha.
+- **Don't** usar verde para nada além da 6ª marcha e do verde da largada.
 - **Don't** reduzir uma cor de sinal a selo, pílula colorida ou etiqueta pequena.
 - **Don't** usar a fonte de impressora fora do timeslip.
 - **Don't** pôr texto branco sobre o vermelho claro (red); texto branco vai sobre Vermelho de Sinal.

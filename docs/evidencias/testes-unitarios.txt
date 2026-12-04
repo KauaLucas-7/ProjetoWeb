@@ -1,0 +1,39 @@
+# npm test — 2026-12-04 16:00
+✔ RF01: volume é inteiro 0..100; lixo é recusado (1.4185ms)
+✔ segurança: começa em volume moderado, nunca alto (0.1998ms)
+✔ RF06 + RF09: aplicarVolume é o caminho único e registra o histórico (0.9073ms)
+✔ RF03: mudo e volta ao volume anterior (0.1698ms)
+✔ aplicar um valor novo durante o mudo encerra o mudo (0.1375ms)
+✔ RF08: desafio A mede tempo e ações até o alvo de 67% (0.2212ms)
+✔ desafio C: mudo e depois voltar ao volume anterior (0.1275ms)
+✔ desafio D: parte de 10% e exige 90% com pelo menos duas mecânicas (0.1387ms)
+✔ RF10: reiniciar volta ao começo sem recarregar (0.1889ms)
+✔ M4 limitador: tetos por marcha e 6ª = 100% (0.2886ms)
+✔ limitador: subir esbarra no teto, descer é sempre livre (0.1826ms)
+✔ M1 volante: 30° = 1 entalhe, nos dois sentidos, sem perder fração (0.1324ms)
+✔ M2 embreagem: o dígito troca a dezena e mantém a unidade (0.1488ms)
+✔ M3 largada: queima antes do verde, aplica na janela, atrasa depois (0.1818ms)
+✔ RF02: todo inteiro 0..100 é alcançável pelas regras (com a marcha certa) (0.9262ms)
+✔ custo das marchas: 1000 × n pontos por marcha, 15000 até a 6ª (0.9425ms)
+✔ drift só conta acima de 15° e 40% da velocidade máxima (0.1423ms)
+✔ curva normal sem freio de mão não vira drift (1.1589ms)
+✔ freio de mão inicia o drift e o acelerador segura (0.5679ms)
+✔ soltar o acelerador devolve a aderência (0.4334ms)
+✔ combo sobe 1 a cada 2 s de drift e volta a 1× depois de 1 s parado (1.5578ms)
+✔ bater na parede zera o combo e tira 30% do nitro, mas não a marcha (0.5278ms)
+✔ a pista em 8 tem a largura do documento e o carro começa nela (0.6617ms)
+✔ parede segura o carro dentro da faixa (0.4155ms)
+✔ init guarda o volume original sem mexer no Windows (1.4361ms)
+✔ apply leva o Windows ao inteiro pedido em rampa (0.3072ms)
+✔ apply recusa volume fora de 0..100 ou não inteiro sem tocar no Windows (1.0687ms)
+✔ mudo usa o mudo do Windows e preserva o nível (0.2628ms)
+✔ restore devolve o volume e o mudo originais (0.3077ms)
+✔ o backend recusa nível fora de 0..1 antes de chegar ao Windows (0.2988ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.2549

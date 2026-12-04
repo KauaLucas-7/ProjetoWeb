@@ -1,0 +1,33 @@
+# npm run test:e2e — 2026-12-04 16:00
+ok   começa em volume moderado (30%)
+ok   motor começa desligado
+ok   volante bloqueado sem motor
+ok   desafio A começa
+ok   motor liga
+ok   pista chegou à 4ª marcha (teto 70%)
+ok   dígito sem embreagem não engata
+ok   limitador: C+9 para no teto da 4ª (70)
+ok   embreagem: C+6 põe a dezena (60)
+ok   volante: 7 entalhes de 30° (67)
+ok   volante anti-horário tira 1 (66)
+ok   volume não muda só de armar
+ok   largada antes do verde queima
+ok   largada no verde aplica 67%
+ok   desafio A concluído
+ok   métricas: tempo e ações registrados
+ok   quatro mecânicas usadas
+     resultado: Concluído: 67% em 3,0 s, 10 ações.
+ok   desafio B: C+2 e volante armam 23
+ok   desafio B concluído em 23%
+     resultado: Concluído: 23% em 1,7 s, 4 ações.
+ok   desafio D põe a partida em 10%
+ok   desafio D: na 4ª o limitador segura 90 em 70
+ok   desistir encerra o desafio
+ok   volta a 67% para o desafio C
+ok   mudo leva a 0%
+ok   fim do mudo volta ao anterior (67%)
+ok   desafio C concluído
+ok   histórico registra as alterações
+ok   parar som desliga o motor e trava os controles
+ok   reiniciar volta a 30%, 1ª marcha, histórico só com o reinício
+e2e: 29 verificações, todas ok

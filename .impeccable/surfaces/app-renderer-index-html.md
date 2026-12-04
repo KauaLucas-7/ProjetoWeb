@@ -5,10 +5,10 @@ primary_target: "app/renderer/index.html"
 related_targets: []
 ---
 
-# Surface brief: janela do jogo (DriftBoost Desktop)
+# Surface brief: Central de Volume (DriftBoost)
 
-Scope: a janela única do app Electron (pista + árvore + controles). Mode: Experience (o jogo lidera desde o primeiro quadro).
-Audience/job: quem quer o PC mais alto joga algumas voltas e volta ao vídeo. Constraints: volume real do Windows, só sobe pelo jogo, descer/parar sempre à mão, jogável só com teclado, modo direto sem jogar.
+Scope: a página única do app, na web e na janela do Electron (topo + pista + console das mecânicas + árvore). Mode: Experience (a pista e as mecânicas lideram desde o primeiro quadro).
+Audience/job: quem avalia a disciplina descobre as regras explorando e leva o volume a 67%, 23%, mudo/volta e 10%→90%. Constraints: estado único 0–100, todo inteiro alcançável, quatro mecânicas (mouse, teclado, tempo, drift como limitador), tom de teste com parada imediata, Windows só no Electron, estados escritos (não só cor), sem modo direto.
 
 ## Direction contract
 
@@ -16,9 +16,9 @@ THESIS: O volume do PC é uma árvore de largada de arrancada: seis lâmpadas em
 
 OWN-WORLD: Asfalto noturno de pista (preto azulado) como chão; a árvore é uma caixa preta com lâmpadas âmbar incandescentes, verde na 6ª, vermelho para batida; timeslip em papel térmico creme com impressão escura. Numerais condensados de placa de pista; impressão do slip em fonte de impressora. Âmbar, verde e vermelho viram campos inteiros quando têm um trabalho (aviso, marcha nova).
 
-STORY: Ver a pista e a árvore, derrapar, ver a lâmpada acender e o volume do PC subir de verdade; descer (Q), parar (devolve o original) ou usar o modo direto.
+STORY: Ligar o motor, armar um valor no volante e na embreagem, esbarrar no limitador, derrapar para acender a próxima lâmpada, soltar a largada no verde e ver o volume, o tom e o histórico mudarem juntos.
 
-FIRST VIEWPORT: Pista em canvas ocupando ~70% à esquerda; à direita a árvore em pé com 6 lâmpadas (1ª no topo, 6ª verde embaixo), cada uma com seu % ao lado; acima o volume do PC em numeral enorme; abaixo o slot de onde sai o timeslip. Rodapé da pista: teclas e as ações Descer, Modo direto, Parar.
+FIRST VIEWPORT: Pista em canvas ocupando ~70% à esquerda; à direita a árvore em pé com 6 lâmpadas (1ª no topo, 6ª verde embaixo), cada uma com seu % ao lado; acima o volume do PC em numeral enorme; depois o desafio e o slot de onde sai o histórico. Rodapé da pista: teclas e Descer marcha; abaixo, o console com volante, embreagem e largada; no topo, etapa e comandos do tom.
 
 FORM: candidato 7 da lista (Árvore de Largada), seed:0ec625b5376fb2ac. Interação assinatura: a lâmpada aquece como filamento enquanto o volume sobe em rampa, e o numeral conta junto com o volume real.
 
