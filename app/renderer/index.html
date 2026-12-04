@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriftBoost</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="strip" aria-label="Pista">
+      <div class="strip__stage">
+        <canvas id="track" width="1200" height="720" aria-label="Pista em oito vista de cima. Derrape para subir a marcha." role="img"></canvas>
+
+        <div class="direct" id="direct" hidden>
+          <h2 class="direct__title">Modo direto</h2>
+          <p class="direct__lead">Escolha a marcha sem jogar. O volume do PC muda na hora.</p>
+          <div class="direct__gears" id="directGears" role="group" aria-label="Marchas"></div>
+          <button class="btn btn--ghost" id="directBack" type="button">Voltar a jogar <kbd>Esc</kbd></button>
+        </div>
+
+        <p class="hint" id="hint">Na curva, puxe o freio de mão (<kbd>Espaço</kbd>) e segure o acelerador (<kbd>W</kbd>). Cada drift enche o nitro; nitro cheio acende a próxima lâmpada e sobe o volume do PC.</p>
+
+        <p class="pause" id="pause" hidden>Pausado enquanto a janela está em segundo plano. Clique aqui para voltar.</p>
+      </div>
+
+      <footer class="strip__bar">
+        <ul class="keys" aria-label="Controles">
+          <li><kbd>W</kbd><kbd>S</kbd> acelera, ré</li>
+          <li><kbd>A</kbd><kbd>D</kbd> esterça</li>
+          <li><kbd>Espaço</kbd> freio de mão</li>
+          <li><kbd>R</kbd> recoloca o carro</li>
+        </ul>
+        <div class="readout" aria-hidden="true"><span id="kmh">0</span> km/h</div>
+        <div class="actions">
+          <button class="btn" id="btnDown" type="button">Descer marcha <kbd>Q</kbd></button>
+          <button class="btn" id="btnDirect" type="button">Modo direto <kbd>Esc</kbd></button>
+          <button class="btn btn--stop" id="btnStop" type="button">Parar e devolver volume</button>
+        </div>
+      </footer>
+    </section>
+
+    <aside class="tree" aria-label="Volume do PC">
+      <div class="tree__readout">
+        <output class="tree__level" id="level" aria-live="polite">--%</output>
+        <p class="tree__caption" id="levelCaption">volume do Windows</p>
+      </div>
+
+      <div class="notice" id="notice" hidden>
+        <p class="notice__text" id="noticeText"></p>
+        <button class="btn btn--on-amber" id="noticeAction" type="button" hidden></button>
+      </div>
+
+      <ol class="lamps" id="lamps" aria-label="Marchas"></ol>
+
+      <div class="nitro">
+        <div class="nitro__bar"><div class="nitro__fill" id="nitroFill"></div></div>
+        <p class="nitro__label" id="nitroLabel">nitro para a 2ª</p>
+      </div>
+
+      <div class="slot">
+        <div class="slot__mouth" aria-hidden="true"></div>
+        <article class="slip" id="slip" aria-live="polite" aria-label="Último drift">
+          <p class="slip__empty" id="slipEmpty">O timeslip do seu primeiro drift sai aqui.</p>
+          <dl class="slip__rows" id="slipRows" hidden></dl>
+        </article>
+      </div>
+    </aside>
+  </main>
+
+  <p class="sr-only" id="announce" aria-live="assertive"></p>
+
+  <script src="js/core.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,616 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T03:57:24.537Z",
+  "title": "Design System: DriftBoost Desktop",
+  "extensions": {
+    "colorMeta": {
+      "night": {
+        "role": "neutral",
+        "displayName": "Noite",
+        "purpose": "Fundo da janela, do palco e da coluna da árvore.",
+        "canonical": "oklch(15.7% 0.008 248.4)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232527",
+          "#404245",
+          "#5e6265",
+          "#7f8387",
+          "#a2a5a9",
+          "#c6c9cd",
+          "#eceff2"
+        ]
+      },
+      "asphalt": {
+        "role": "neutral",
+        "displayName": "Asfalto",
+        "purpose": "Barra de controles sob a pista.",
+        "canonical": "oklch(21.4% 0.013 243.6)",
+        "tonalRamp": [
+          "#090b0e",
+          "#222629",
+          "#3e4347",
+          "#5c6268",
+          "#7c838a",
+          "#9fa6ac",
+          "#c4cacf",
+          "#eaeff3"
+        ]
+      },
+      "asphalt-hi": {
+        "role": "neutral",
+        "displayName": "Asfalto Alto",
+        "purpose": "Botões, teclas e dica.",
+        "canonical": "oklch(26.3% 0.016 240.6)",
+        "tonalRamp": [
+          "#080c0e",
+          "#212629",
+          "#3d4348",
+          "#5a6269",
+          "#7a848b",
+          "#9ea6ad",
+          "#c3cad0",
+          "#e9eff4"
+        ]
+      },
+      "housing": {
+        "role": "neutral",
+        "displayName": "Caixa",
+        "purpose": "Caixa da árvore, placa da impressora, pílula de pausa.",
+        "canonical": "oklch(12.1% 0.004 245.5)",
+        "tonalRamp": [
+          "#0a0b0c",
+          "#242526",
+          "#414243",
+          "#606163",
+          "#808384",
+          "#a3a5a7",
+          "#c8c9cb",
+          "#edeff0"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Risco",
+        "purpose": "Filete entre pista e barra.",
+        "canonical": "oklch(31.9% 0.018 238.7)",
+        "tonalRamp": [
+          "#080c0e",
+          "#20262a",
+          "#3c4349",
+          "#59636a",
+          "#79848c",
+          "#9ca7ae",
+          "#c2cbd1",
+          "#e8f0f5"
+        ]
+      },
+      "key-edge": {
+        "role": "neutral",
+        "displayName": "Borda de Tecla",
+        "purpose": "Contorno de botões e teclas.",
+        "canonical": "oklch(31.9% 0.018 238.7)",
+        "tonalRamp": [
+          "#080c0e",
+          "#20262a",
+          "#3c4349",
+          "#59636a",
+          "#79848c",
+          "#9ca7ae",
+          "#c2cbd1",
+          "#e8f0f5"
+        ]
+      },
+      "lamp-off-label": {
+        "role": "neutral",
+        "displayName": "Marcha Apagada",
+        "purpose": "Número e % das marchas não conquistadas.",
+        "canonical": "oklch(31.9% 0.018 238.7)",
+        "tonalRamp": [
+          "#080c0e",
+          "#20262a",
+          "#3c4349",
+          "#59636a",
+          "#79848c",
+          "#9ca7ae",
+          "#c2cbd1",
+          "#e8f0f5"
+        ]
+      },
+      "paint": {
+        "role": "neutral",
+        "displayName": "Tinta de Pista",
+        "purpose": "Texto principal, faixa de borda da pista, carro.",
+        "canonical": "oklch(92.5% 0.019 90.5)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27251f",
+          "#454239",
+          "#656156",
+          "#878276",
+          "#a9a59a",
+          "#ccc9bf",
+          "#f1eee6"
+        ]
+      },
+      "paint-dim": {
+        "role": "neutral",
+        "displayName": "Tinta Gasta",
+        "purpose": "Legendas e texto secundário.",
+        "canonical": "oklch(74.2% 0.014 233.8)",
+        "tonalRamp": [
+          "#080c0e",
+          "#212629",
+          "#3d4347",
+          "#5b6367",
+          "#7a848a",
+          "#9ea6ac",
+          "#c3cacf",
+          "#e9f0f3"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel Térmico",
+        "purpose": "Fundo do timeslip.",
+        "canonical": "oklch(93.5% 0.018 86.1)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27251f",
+          "#45423a",
+          "#656157",
+          "#878276",
+          "#a9a59a",
+          "#cdc9c0",
+          "#f2eee6"
+        ]
+      },
+      "paper-ink": {
+        "role": "neutral",
+        "displayName": "Tinta de Impressora",
+        "purpose": "Impressão do timeslip.",
+        "canonical": "oklch(24.6% 0.013 78.0)",
+        "tonalRamp": [
+          "#0d0b08",
+          "#272521",
+          "#45413d",
+          "#65615a",
+          "#86827a",
+          "#a9a49e",
+          "#ccc8c3",
+          "#f1eee9"
+        ]
+      },
+      "paper-faint": {
+        "role": "neutral",
+        "displayName": "Impressão Fraca",
+        "purpose": "Rótulos do timeslip.",
+        "canonical": "oklch(50.7% 0.024 78.9)",
+        "tonalRamp": [
+          "#0e0b06",
+          "#29241d",
+          "#474137",
+          "#686054",
+          "#8a8172",
+          "#aca497",
+          "#cfc8bd",
+          "#f4eee4"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Âmbar Incandescente",
+        "purpose": "Lâmpada acesa, numeral, marcha atual, nitro, foco.",
+        "canonical": "oklch(81.8% 0.167 77.0)",
+        "tonalRamp": [
+          "#1c0300",
+          "#3f1a00",
+          "#653500",
+          "#8e5200",
+          "#b87100",
+          "#d7971f",
+          "#f5bf69",
+          "#ffe7a3"
+        ]
+      },
+      "amber-hot": {
+        "role": "primary",
+        "displayName": "Âmbar Filamento",
+        "purpose": "Centro do bulbo aceso.",
+        "canonical": "oklch(95.8% 0.060 92.8)",
+        "tonalRamp": [
+          "#0f0b01",
+          "#2b250f",
+          "#4a4226",
+          "#6b613e",
+          "#8f8259",
+          "#b0a581",
+          "#d3c9aa",
+          "#f7eed4"
+        ]
+      },
+      "amber-deep": {
+        "role": "primary",
+        "displayName": "Âmbar Queimado",
+        "purpose": "Borda do bulbo aceso.",
+        "canonical": "oklch(45.4% 0.100 68.1)",
+        "tonalRamp": [
+          "#170600",
+          "#381e00",
+          "#5b3a0e",
+          "#825724",
+          "#a9763b",
+          "#c99b69",
+          "#e9c197",
+          "#ffe8c5"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Verde de Largada",
+        "purpose": "6ª marcha (100%).",
+        "canonical": "oklch(76.2% 0.189 150.5)",
+        "tonalRamp": [
+          "#001400",
+          "#003300",
+          "#005510",
+          "#007926",
+          "#009f3f",
+          "#46c16d",
+          "#82e29a",
+          "#b7ffc7"
+        ]
+      },
+      "green-hot": {
+        "role": "secondary",
+        "displayName": "Verde Filamento",
+        "purpose": "Centro do bulbo verde.",
+        "canonical": "oklch(97.3% 0.042 152.8)",
+        "tonalRamp": [
+          "#050e07",
+          "#1c291f",
+          "#36473a",
+          "#526857",
+          "#708a77",
+          "#95ac9a",
+          "#bbcfc0",
+          "#e3f4e7"
+        ]
+      },
+      "green-deep": {
+        "role": "secondary",
+        "displayName": "Verde Queimado",
+        "purpose": "Borda do bulbo verde.",
+        "canonical": "oklch(41.1% 0.105 150.4)",
+        "tonalRamp": [
+          "#001102",
+          "#062d13",
+          "#1d4d2b",
+          "#357045",
+          "#509461",
+          "#7bb587",
+          "#a6d8af",
+          "#d2fbd9"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Vermelho de Batida",
+        "purpose": "Flash de batida no canvas.",
+        "canonical": "oklch(61.2% 0.213 29.3)",
+        "tonalRamp": [
+          "#290000",
+          "#540000",
+          "#820000",
+          "#b31b12",
+          "#e5382a",
+          "#ff705e",
+          "#ffa08d",
+          "#ffcebd"
+        ]
+      },
+      "signal-red": {
+        "role": "tertiary",
+        "displayName": "Vermelho de Sinal",
+        "purpose": "Botão Parar e aviso vermelho, com texto branco.",
+        "canonical": "oklch(53.2% 0.190 29.5)",
+        "tonalRamp": [
+          "#260000",
+          "#4f0000",
+          "#7c120b",
+          "#ab2c20",
+          "#dc4738",
+          "#fa7866",
+          "#ffa594",
+          "#ffd2c3"
+        ]
+      },
+      "track-asphalt": {
+        "role": "neutral",
+        "displayName": "Pista",
+        "purpose": "Superfície do traçado no canvas.",
+        "canonical": "oklch(21.4% 0.013 243.6)",
+        "tonalRamp": [
+          "#090b0e",
+          "#222629",
+          "#3e4347",
+          "#5c6268",
+          "#7c838a",
+          "#9fa6ac",
+          "#c4cacf",
+          "#eaeff3"
+        ]
+      },
+      "kerb-red": {
+        "role": "tertiary",
+        "displayName": "Zebra Vermelha",
+        "purpose": "Zebras das curvas no canvas.",
+        "canonical": "oklch(55.3% 0.188 28.4)",
+        "tonalRamp": [
+          "#260000",
+          "#4f0000",
+          "#7c130f",
+          "#ab2c24",
+          "#dc473c",
+          "#fa7869",
+          "#ffa596",
+          "#ffd2c4"
+        ]
+      },
+      "kerb-white": {
+        "role": "neutral",
+        "displayName": "Zebra Branca",
+        "purpose": "Zebras das curvas no canvas.",
+        "canonical": "oklch(92.5% 0.019 90.5)",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27251f",
+          "#454239",
+          "#656156",
+          "#878276",
+          "#a9a59a",
+          "#ccc9bf",
+          "#f1eee6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Numeral de Placa",
+        "purpose": "Volume do PC em % no topo da árvore."
+      },
+      "headline": {
+        "displayName": "Título de Sobreposição",
+        "purpose": "Título que toma a pista (Modo direto)."
+      },
+      "title": {
+        "displayName": "Marcha e %",
+        "purpose": "Número e % de cada lâmpada; km/h a 28px."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Dica e texto de apoio, até 46ch."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Botões e aviso; legendas a 13px."
+      },
+      "print": {
+        "displayName": "Impressão",
+        "purpose": "Somente o timeslip (saída de impressora)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "housing",
+        "value": "0 10px 24px -8px rgb(0 0 0 / 0.9)",
+        "purpose": "Caixa das lâmpadas e do seletor do modo direto."
+      },
+      {
+        "name": "printer-plate",
+        "value": "0 6px 10px -4px rgb(0 0 0 / 0.9)",
+        "purpose": "Placa com a fenda da impressora."
+      },
+      {
+        "name": "paper",
+        "value": "0 6px 12px rgb(0 0 0 / 0.5)",
+        "purpose": "O timeslip."
+      },
+      {
+        "name": "bulb-off",
+        "value": "inset 0 0 0 3px #111, inset 0 2px 6px rgb(0 0 0 / 0.8)",
+        "purpose": "Vidro escuro da lâmpada apagada."
+      },
+      {
+        "name": "lamp-light-amber",
+        "value": "inset 0 0 0 3px #111, 0 9px 12px -7px rgb(255 160 20 / 0.7)",
+        "purpose": "Lamp-Light Rule: luz da lâmpada âmbar acesa caindo na travessa. Não é permissão de glow geral."
+      },
+      {
+        "name": "lamp-light-green",
+        "value": "inset 0 0 0 3px #111, 0 9px 12px -7px rgb(54 210 110 / 0.7)",
+        "purpose": "Lamp-Light Rule para a 6ª marcha."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Saídas e entradas de estado."
+      },
+      {
+        "name": "ramp",
+        "value": "300ms",
+        "purpose": "Igual à rampa de volume do processo principal; aquecimento do filamento."
+      },
+      {
+        "name": "control",
+        "value": "120ms",
+        "purpose": "Hover/active de botões e avanço do nitro (linear)."
+      },
+      {
+        "name": "label-color",
+        "value": "200ms",
+        "purpose": "Troca de cor de numeral e rótulos de marcha."
+      },
+      {
+        "name": "hint-exit",
+        "value": "400ms",
+        "purpose": "Saída da dica (fade + 8px)."
+      },
+      {
+        "name": "print",
+        "value": "700ms",
+        "purpose": "Papel do timeslip descendo da fenda."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tall",
+        "value": "min-height: 900px"
+      },
+      {
+        "name": "short",
+        "value": "max-height: 820px"
+      },
+      {
+        "name": "shorter",
+        "value": "max-height: 720px"
+      },
+      {
+        "name": "narrow",
+        "value": "max-width: 1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Botão de oficina da barra de controles, com atalho em kbd.",
+      "html": "<button class=\"ds-btn\">Descer marcha <kbd class=\"ds-kbd\">Q</kbd></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #3a464e;border-radius:6px;background:#1e262c;color:#ebe6d8;font:600 14px \"Segoe UI\",system-ui,sans-serif;cursor:pointer;transition:background-color 120ms,border-color 120ms,transform 120ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:hover{background:#28323a;border-color:#4b5862}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid #ffb31a;outline-offset:3px}.ds-kbd{display:inline-block;min-width:1.7em;padding:1px 6px;border:1px solid #3a464e;border-bottom-width:2px;border-radius:4px;background:#1e262c;color:#ebe6d8;font:600 11px/1.5 \"Segoe UI\",system-ui,sans-serif;text-align:center}"
+    },
+    {
+      "name": "Botão Parar",
+      "kind": "button",
+      "refersTo": "button-stop",
+      "description": "Saída de segurança: para e devolve o volume original.",
+      "html": "<button class=\"ds-btn-stop\">Parar e devolver volume</button>",
+      "css": ".ds-btn-stop{padding:8px 14px;border:1px solid #c22a1e;border-radius:6px;background:#c22a1e;color:#fff;font:600 14px \"Segoe UI\",system-ui,sans-serif;cursor:pointer;transition:background-color 120ms,transform 120ms}.ds-btn-stop:hover{background:#a8231a;border-color:#a8231a}.ds-btn-stop:active{transform:translateY(1px)}.ds-btn-stop:focus-visible{outline:2px solid #ffb31a;outline-offset:3px}"
+    },
+    {
+      "name": "Botão Ghost",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ação secundária sobre a sobreposição.",
+      "html": "<button class=\"ds-btn-ghost\">Voltar a jogar</button>",
+      "css": ".ds-btn-ghost{padding:8px 14px;border:1px solid #3a464e;border-radius:6px;background:transparent;color:#ebe6d8;font:600 14px \"Segoe UI\",system-ui,sans-serif;cursor:pointer;transition:background-color 120ms}.ds-btn-ghost:hover{background:#28323a;border-color:#4b5862}.ds-btn-ghost:focus-visible{outline:2px solid #ffb31a;outline-offset:3px}"
+    },
+    {
+      "name": "Aviso âmbar",
+      "kind": "card",
+      "refersTo": "notice-amber",
+      "description": "Campo âmbar inteiro com botão sobre âmbar.",
+      "html": "<div class=\"ds-notice\"><p class=\"ds-notice__t\">4ª marcha: volume alto. Proteja seus ouvidos.</p><button class=\"ds-btn-on-amber\">Descer marcha</button></div>",
+      "css": ".ds-notice{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;padding:14px 26px;background:#ffb31a;color:#050607}.ds-notice__t{margin:0;font:600 14px/1.4 \"Segoe UI\",system-ui,sans-serif}.ds-btn-on-amber{padding:8px 14px;border:1px solid #050607;border-radius:6px;background:#050607;color:#ffb31a;font:600 14px \"Segoe UI\",system-ui,sans-serif;cursor:pointer}.ds-btn-on-amber:hover{background:#1b1408;border-color:#1b1408}.ds-btn-on-amber:focus-visible{outline:2px solid #050607;outline-offset:3px}"
+    },
+    {
+      "name": "Árvore de Largada",
+      "kind": "custom",
+      "refersTo": "lamp-housing",
+      "description": "Caixa preta com lâmpadas incandescentes; acesa, atual e apagada.",
+      "html": "<ol class=\"ds-lamps\"><li class=\"ds-lamp is-lit\"><span class=\"ds-g\">1ª</span><span class=\"ds-pair\"><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span></span><span class=\"ds-p\">30%</span></li><li class=\"ds-lamp is-lit is-cur\"><span class=\"ds-g\">2ª</span><span class=\"ds-pair\"><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span></span><span class=\"ds-p\">44%</span></li><li class=\"ds-lamp\"><span class=\"ds-g\">3ª</span><span class=\"ds-pair\"><span class=\"ds-bulb\"></span><span class=\"ds-bulb\"></span></span><span class=\"ds-p\">58%</span></li></ol>",
+      "css": ".ds-lamps{display:grid;gap:6px;margin:0;padding:14px 18px;list-style:none;background:#050607;border-radius:10px;box-shadow:0 10px 24px -8px rgb(0 0 0/.9);width:260px}.ds-lamp{display:grid;grid-template-columns:3ch auto 1fr;align-items:center;gap:14px;font:700 22px/1 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;font-variant-numeric:tabular-nums;color:#7a858c}.ds-p{justify-self:end}.ds-pair{display:flex;gap:8px;padding:3px 6px;border-radius:6px;background:#0e1114}.ds-bulb{position:relative;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 34% 30%,rgb(255 255 255/.07) 0 18%,transparent 19%),radial-gradient(circle,#1b1a16 0 58%,#0d0d0c 100%);box-shadow:inset 0 0 0 3px #111,inset 0 2px 6px rgb(0 0 0/.8)}.ds-bulb::after{content:\"\";position:absolute;inset:-3px -3px 45% -3px;border-radius:999px 999px 0 0;border:3px solid #23292e;border-bottom:0;background:linear-gradient(#050607,rgb(5 6 7/.55))}.ds-lamp.is-lit{color:#ebe6d8}.ds-lamp.is-lit .ds-bulb{background:radial-gradient(circle at 50% 66%,#fff1c4 0 14%,#ffb31a 40%,#d07f00 72%,#7a4a00 100%);box-shadow:inset 0 0 0 3px #111,0 9px 12px -7px rgb(255 160 20/.7)}.ds-lamp.is-cur .ds-p{color:#ffb31a}"
+    },
+    {
+      "name": "Timeslip",
+      "kind": "custom",
+      "refersTo": "timeslip",
+      "description": "Papel térmico saindo da fenda da impressora.",
+      "html": "<div class=\"ds-slot\"><div class=\"ds-mouth\"></div><dl class=\"ds-slip\"><div class=\"ds-h\"><span>DRIFT Nº 11</span><span>00:53</span></div><dt>PONTOS</dt><dd>318</dd><dt>ÂNGULO MÁX.</dt><dd>18°</dd><div class=\"ds-t\"><span>3ª MARCHA</span><span>PC 58%</span></div></dl></div>",
+      "css": ".ds-slot{width:280px}.ds-mouth{position:relative;z-index:2;height:22px;border-radius:6px 6px 3px 3px;background:#050607;box-shadow:0 6px 10px -4px rgb(0 0 0/.9)}.ds-slip{display:grid;grid-template-columns:1fr auto;margin:-6px 16px 0;padding:16px 14px 20px;background:linear-gradient(rgb(0 0 0/.07),transparent 14px),#efe9dc;color:#24201a;font:13px/1.5 Consolas,\"Cascadia Mono\",ui-monospace,monospace;box-shadow:0 6px 12px rgb(0 0 0/.5);mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/10px 100%}.ds-slip dt{color:#6d6456;letter-spacing:.04em}.ds-slip dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.ds-h,.ds-t{grid-column:1/-1;display:flex;justify-content:space-between;font-weight:700}.ds-h{letter-spacing:.06em;margin-bottom:5px;padding-bottom:5px;border-bottom:1px dashed #b9b09f}.ds-t{margin-top:5px;padding-top:5px;border-top:1px dashed #b9b09f}"
+    },
+    {
+      "name": "Nitro",
+      "kind": "custom",
+      "refersTo": "nitro-bar",
+      "description": "Quanto falta para acender a próxima lâmpada.",
+      "html": "<div class=\"ds-nitro\"><div class=\"ds-bar\"><div class=\"ds-fill\"></div></div><p class=\"ds-l\"><span>nitro para a 4ª</span><span>618 / 3.000</span></p></div>",
+      "css": ".ds-nitro{width:260px}.ds-bar{height:8px;border-radius:4px;background:#1a2026;overflow:hidden}.ds-fill{width:21%;height:100%;border-radius:4px;background:#ffb31a;transition:width 120ms linear}.ds-l{margin:8px 0 0;display:flex;justify-content:space-between;color:#a3adb3;font:13px \"Segoe UI\",system-ui,sans-serif;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Numeral de volume",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Volume do PC em numeral de placa.",
+      "html": "<div class=\"ds-level\">58%</div><p class=\"ds-cap\">volume do Windows</p>",
+      "css": ".ds-level{font:800 120px/.82 \"Barlow Condensed\",\"Arial Narrow\",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#ffb31a}.ds-cap{margin:10px 0 0;color:#a3adb3;font:13px \"Segoe UI\",system-ui,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Árvore de Largada",
+    "overview": "A janela é uma pista de arrancada à noite. O chão é asfalto preto azulado; sobre ele, a única coisa que brilha é o que tem um trabalho a fazer: as lâmpadas incandescentes da árvore de largada, que contam a marcha conquistada e, com ela, o volume real do Windows. Tudo o mais fica no escuro, pintado com tinta de pista creme. O sistema recusa o HUD neon de jogo de corrida: não há velocímetro no canto, não há brilho decorativo, não há painel de vidro. A luz é física (filamento, viseira, travessa, poste) e cai para baixo como cairia de uma lâmpada de verdade.\n\nA densidade é baixa e o contraste é alto. A pista em canvas ocupa a maior parte da janela; a coluna da árvore, à direita, empilha em ordem fixa o numeral do volume, o aviso (quando existe), as seis lâmpadas, o nitro e a impressora de timeslip. Cada objeto da árvore tem uma matéria reconhecível: caixa preta, lâmpada com viseira, papel térmico com borda serrilhada saindo de uma fenda. Âmbar, verde e vermelho não são enfeite: viram campo inteiro quando precisam falar (aviso, 6ª marcha, batida) e somem quando não precisam.\n\nOs números são a voz do sistema: numerais condensados de placa de pista, com algarismos tabulares, e a impressão do timeslip em fonte de impressora, porque é dado saído de uma máquina.",
+    "keyCharacteristics": [
+      "Asfalto noturno como chão; tinta creme como texto; luz só onde há estado.",
+      "Lâmpadas incandescentes com filamento, viseira e luz caindo na travessa.",
+      "Numerais condensados enormes e tabulares; volume legível de longe.",
+      "Papel térmico creme com impressão escura para o resultado de cada drift.",
+      "Cores de sinal (âmbar, verde, vermelho) ocupam campos inteiros, não selos."
+    ],
+    "rules": [
+      {
+        "name": "The Light Has a Job Rule",
+        "body": "Âmbar, verde e vermelho só aparecem ligados a um estado: marcha acesa, marcha atual, nitro, aviso, batida, foco. Uma superfície sem estado fica no asfalto e na tinta creme.",
+        "section": "colors"
+      },
+      {
+        "name": "The Full Field Rule",
+        "body": "Quando uma cor de sinal precisa falar, ela vira um campo inteiro de ponta a ponta da coluna (o aviso âmbar ou vermelho sangra as margens da árvore), nunca um selo, pílula ou etiqueta pequena.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Is the Top Rule",
+        "body": "Verde significa a 6ª marcha, 100%. Não serve para \"sucesso\" genérico nem para outro estado.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plate Numeral Rule",
+        "body": "Todo número que o jogador acompanha (volume, marcha, %, km/h, pontos no canvas) usa Barlow Condensed com algarismos tabulares. Número nunca dança de largura enquanto conta.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printer Is Data Rule",
+        "body": "A fonte de impressora pertence só ao timeslip, porque ele é saída de máquina em papel. Não serve para rótulos, botões ou textos de interface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lamp-Light Rule",
+        "body": "A única sombra colorida do sistema é a luz de uma lâmpada incandescente acesa caindo para baixo sobre a sua própria travessa (`0 9px 12px -7px`, na cor da lâmpada). Ela existe porque a lâmpada é uma fonte de luz física; não é permissão para brilho, halo ou glow em nenhum outro elemento.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Objects Cast, Interface Doesn't Rule",
+        "body": "Só objetos da árvore (caixa, placa, papel) projetam sombra, sempre preta e para baixo. Controles e textos ficam planos.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do manter o chão em Noite e Asfalto e a tinta em creme (paint); a cor de sinal só entra com um estado.",
+      "Do usar Barlow Condensed com algarismos tabulares para todo número que o jogador acompanha.",
+      "Do construir lâmpadas como objetos: aro, vidro, viseira, filamento abaixo do centro, luz caindo na travessa (`0 9px 12px -7px`).",
+      "Do fazer o aviso ocupar a largura inteira da coluna, em âmbar ou Vermelho de Sinal.",
+      "Do sincronizar a animação da lâmpada com a rampa de volume de 300ms e respeitar `prefers-reduced-motion`.",
+      "Do ajustar a árvore por altura de janela com tamanhos fixos de lâmpada, resumindo o timeslip antes de encolher as lâmpadas.",
+      "Do usar o anel de foco âmbar de 2px com afastamento de 3px em todo elemento interativo."
+    ],
+    "donts": [
+      "Don't fazer um HUD neon de jogo de corrida com velocímetro no canto.",
+      "Don't usar glow, halo ou sombra colorida fora da Luz da lâmpada acesa sobre a travessa.",
+      "Don't usar verde para nada além da 6ª marcha.",
+      "Don't reduzir uma cor de sinal a selo, pílula colorida ou etiqueta pequena.",
+      "Don't usar a fonte de impressora fora do timeslip.",
+      "Don't pôr texto branco sobre o vermelho claro (red); texto branco vai sobre Vermelho de Sinal."
+    ]
+  }
+}
