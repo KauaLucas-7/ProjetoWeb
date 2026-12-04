@@ -14,6 +14,20 @@ Não precisa instalar nada. Abra a pasta no VS Code e rode com a extensão **Liv
 
 Requer Windows 10/11 e Node.js 20+.
 
+**Para usar o programa funcionando:** abra a pasta do projeto no VS Code, abra o terminal (menu **Terminal → Novo Terminal**, ou `` Ctrl+` ``) e digite:
+
+```bash
+npm start
+```
+
+Se o PowerShell recusar o comando com um erro de "execução de scripts desabilitada", use:
+
+```bash
+npm.cmd start
+```
+
+Na primeira vez, rode `npm install` (ou `npm.cmd install`) antes, para baixar o Electron. Os outros comandos disponíveis:
+
 ```bash
 npm install          # instala o Electron (única dependência)
 npm start            # app desktop: o volume também move o volume master do Windows
